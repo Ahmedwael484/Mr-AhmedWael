@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة حجز الدروس | Mr. Ahmed Wael</title>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #25d366;
+            --secondary-color: #075e54;
+            --dark-color: #128c7e;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row;
+            }
+        }
+
+        /* Hero / Profile Section */
+        .profile-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        /* رفع وتعديل الصورة */
+        .profile-img-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            background-color: #e0e0e0;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* غطاء الكاميرا فوق الصورة */
+        .upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .profile-img-container:hover .upload-overlay {
+            opacity: 1;
+        }
+
+        .upload-overlay i {
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .upload-overlay span {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        .teacher-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .subject-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .contact-info {
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            direction: ltr;
+        }
+
+        .contact-item i {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 40px 30px;
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .form-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--dark-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #20ba5a;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- قسم تعريف المدرس -->
+        <div class="profile-section">
+            <!-- اضغط على دائرة الصورة لتغييرها -->
+            <div class="profile-img-container" onclick="document.getElementById('imageInput').click();">
+                <img id="profileImg" src="https://via.placeholder.com/160" alt="Mr. Ahmed Wael">
+                <div class="upload-overlay">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>تغيير الصورة</span>
+                </div>
+            </div>
+            <!-- مدخل اختيار صورة من الجهاز -->
+            <input type="file" id="imageInput" accept="image/*">
+
+            <h1 class="teacher-name">Mr/ Ahmed Wael</h1>
+            <span class="subject-badge"><i class="fa-solid fa-book-open"></i> مدرس اللغة الإنجليزية</span>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>01275425111</span>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1FKkKYqbGd/" target="_blank" class="social-btn" title="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/ahmedwael2152?igsh=eDhjYTFkeHg3Z2ow" target="_blank" class="social-btn" title="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/201275425111" target="_blank" class="social-btn" title="WhatsApp Direct">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- قسم استمارة الحجز -->
+        <div class="form-section">
+            <h2 class="form-title">استمارة حجز الدرس</h2>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="studentName"><i class="fa-solid fa-user"></i> اسم الطالب ثلاثي</label>
+                    <input type="text" id="studentName" placeholder="أدخل اسمك بالكامل" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentPhone"><i class="fa-solid fa-phone"></i> رقم هاتف الطالب (الواتساب)</label>
+                    <input type="tel" id="studentPhone" placeholder="مثال: 01xxxxxxxxx" required pattern="[0-9]{11}">
+                </div>
+
+                <div class="form-group">
+                    <label for="grade"><i class="fa-solid fa-graduation-cap"></i> الصف الدراسي</label>
+                    <select id="grade" required>
+                        <option value="" disabled selected>اختر الصف الدراسي</option>
+                        <option value="الأول الإعدادي">الأول الإعدادي</option>
+                        <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                        <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+                        <option value="الأول الثانوي">الأول الثانوي</option>
+                        <option value="الثاني الثانوي">الثاني الثانوي</option>
+                        <option value="الثالث الثانوي">الثالث الثانوي</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject"><i class="fa-solid fa-book"></i> المادة</label>
+                    <input type="text" id="subject" value="اللغة الإنجليزية" readonly style="background-color: #f9f9f9; cursor: not-allowed;">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fa-brands fa-whatsapp"></i> تأكيد الحجز عبر الواتساب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const profileImg = document.getElementById('profileImg');
+
+        // 1. استرجاع الصورة المحفوظة مسبقاً عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedImage = localStorage.getItem('teacherProfilePic');
+            if (savedImage) {
+                profileImg.src = savedImage;
+            }
+        });
+
+        // 2. عند اختيار صورة جديدة من الجهاز يتم تحويلها وحفظها تلقائياً
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageDataUrl = e.target.result;
+                    // عرض الصورة في الصفحة
+                    profileImg.src = imageDataUrl;
+                    // حفظ الصورة في متصفحك بشكل دائم
+                    localStorage.setItem('teacherProfilePic', imageDataUrl);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 3. كود إرسال نموذج الحجز عبر الواتساب
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const teacherWhatsApp = "201275425111";
+            const name = document.getElementById('studentName').value.trim();
+            const phone = document.getElementById('studentPhone').value.trim();
+            const grade = document.getElementById('grade').value;
+            const subject = document.getElementById('subject').value;
+
+            const message = `السلام عليكم Mr/ Ahmed Wael،%0A%0A` +
+                            `أود حجز درس جديد. تفاصيل الطالب:%0A` +
+                            `👤 *اسم الطالب:* ${encodeURIComponent(name)}%0A` +
+                            `📞 *رقم الطالب:* ${encodeURIComponent(phone)}%0A` +
+                            `📚 *الصف الدراسي:* ${encodeURIComponent(grade)}%0A` +
+                            `📖 *المادة:* ${encodeURIComponent(subject)}`;
+
+            const whatsappUrl = `https://wa.me/${teacherWhatsApp}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
